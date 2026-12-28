@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<title>Chapter 5: Worksheet-Based Practice</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
+    <meta charset="utf-8">
+    <title>Chapter 5: Worksheet-Based Practice</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <style>
         :root {
             --bg: #fafaf7;
             --fg: #1d2433;
@@ -399,7 +400,7 @@
                 top: 0;
                 left: 0;
                 bottom: 0;
-                width: 250px;
+                width: 310px;
                 box-sizing: border-box;
                 flex-direction: column;
                 justify-content: flex-start;
@@ -430,93 +431,488 @@
                 scroll-margin-top: 20px
             }
         }
-    
-.ex h3 .tag{white-space:nowrap}.sn{margin:0 0 6px}.sn pre{margin:2px 0 8px}.ok{border-left:4px solid #2e9b57}.ex p code,.ex li code{overflow-wrap:anywhere}
-.types{display:flex;flex-wrap:wrap;gap:8px;font:14px system-ui;color:var(--mu);margin:0 0 4px}
-@media(max-width:899px){nav{justify-content:flex-start}h2{scroll-margin-top:60px}}
-@media print{nav{display:none}body{padding:0!important}}
-</style>
+
+        .ex h3 .tag {
+            white-space: nowrap
+        }
+
+        .sn {
+            margin: 0 0 6px
+        }
+
+        .sn pre {
+            margin: 2px 0 8px
+        }
+
+        .ok {
+            border-left: 4px solid #2e9b57
+        }
+
+        .ex p code,
+        .ex li code {
+            overflow-wrap: anywhere
+        }
+
+        .types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font: 14px system-ui;
+            color: var(--mu);
+            margin: 0 0 4px
+        }
+
+        @media(max-width:899px) {
+            nav {
+                justify-content: flex-start
+            }
+
+            h2 {
+                scroll-margin-top: 60px
+            }
+        }
+
+        @media print {
+            nav {
+                display: none
+            }
+
+            body {
+                padding: 0 !important
+            }
+        }
+    </style>
 </head>
+
 <body>
-<nav><b>Chapter 5 Worksheet practice</b><a href="#A">Part A: Pointer Concepts</a><a href="#B">Part B: Constants, Arrays and Strings</a><a href="#C">Part C: Dynamic Memory</a></nav>
-<main>
-<h1 style="font-size:xx-large;margin-bottom:.6em">Fundamentals of Programming I</h1>
-<h2 style="text-align:center;margin:0 0 .8em">Chapter 5 - Pointers and Memory Management<br>Worksheet-Based Practice Exercises</h2>
-<div class="tip"><b>About this practice set</b>This worksheet has 27 selected practical exercises: <b style="all:unset;font-weight:700">15</b> programs to write, <b style="all:unset;font-weight:700">6</b> outputs to predict and <b style="all:unset;font-weight:700">6</b> sets of bugs to find and fix. The three types are mixed in every part. Work through <b style="all:unset;font-weight:700">Part A</b> first, then <b style="all:unset;font-weight:700">Part B</b>, then <b style="all:unset;font-weight:700">Part C</b>. Short pieces of code belong inside <code>main</code>. Use C++14.</div>
-<h2 id="A">Part A: Pointer Concepts</h2><p class="rem">Sections 5.1 to 5.5: addresses, <code>&amp;</code> and <code>*</code>, types of pointers, and pointer expressions.</p><div class="ex write" id="q1"><h3>Q#1. One variable, seen in two ways<span class="tag easy">Easy</span></h3><p>Read an integer. Print its value and its address twice: first with the variable, then with a pointer.</p><div class="lab">Test data</div><ul><li>25 → the value 25 appears twice, and the same address appears twice</li></ul><p class="rem"><b>Hint:</b> With a pointer <code>p</code>, the address is <code>p</code> and the value is <code>*p</code>.</p></div><div class="ex debug" id="q2"><h3>Q#2. Find and fix the bugs: Declaring and assigning pointers<span class="tag easy">Easy</span></h3><p>Each snippet below has one mistake. Say what is wrong and how to fix it.</p><div class="sns two"><div class="sn"><p class="lab">(a)</p><pre>int x = 10;
-int *p = x;</pre></div><div class="sn"><p class="lab">(b)</p><pre>int x = 10;
+    <nav><b>Chapter 5 Worksheet practice</b>
+        <a href="#A">Part A: Pointer Concepts</a><a href="#B">Part B: Constants, Arrays and Strings</a>
+        <a href="#C">Part C: Dynamic Memory Management</a>
+    </nav>
+    <main>
+        <h1 style="font-size:xx-large;margin-bottom:.6em">Fundamentals of Programming I</h1>
+        <h2 style="text-align:center;margin:0 0 .8em">Chapter 5 - Pointers and Memory Management<br>Worksheet-Based
+            Practice Exercises</h2>
+        <div class="tip"><b>About this practice set</b>This worksheet has 27 selected practical exercises: <b
+                style="all:unset;font-weight:700">15</b> programs to write, <b style="all:unset;font-weight:700">6</b>
+            outputs to predict and <b style="all:unset;font-weight:700">6</b> sets of bugs to find and fix. The three
+            types are mixed in every part. Work through <b style="all:unset;font-weight:700">Part A</b> first, then <b
+                style="all:unset;font-weight:700">Part B</b>, then <b style="all:unset;font-weight:700">Part C</b>.
+            Short pieces of code belong inside <code>main</code>. Use C++14.</div>
+        <h2 id="A">Part A: Pointer Concepts</h2>
+        <p class="rem">Sections 5.1 to 5.5: addresses, <code>&amp;</code> and <code>*</code>, types of pointers, and
+            pointer expressions.</p>
+        <div class="ex write" id="q1">
+            <h3>Q#1. One variable, seen in two ways<span class="tag easy">Easy</span></h3>
+            <p>Read an integer. Print its value and its address twice: first with the variable, then with a pointer.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>25 → the value 25 appears twice, and the same address appears twice</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> With a pointer <code>p</code>, the address is <code>p</code> and the value is
+                <code>*p</code>.</p>
+        </div>
+        <div class="ex debug" id="q2">
+            <h3>Q#2. Find and fix the bugs: Declaring and assigning pointers<span class="tag easy">Easy</span></h3>
+            <p>Each snippet below has one mistake. Say what is wrong and how to fix it.</p>
+            <div class="sns two">
+                <div class="sn">
+                    <p class="lab">(a)</p>
+                    <pre>int x = 10;
+int *p = x;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(b)</p>
+                    <pre>int x = 10;
 int *p, q;
-q = &amp;x;</pre></div><div class="sn"><p class="lab">(c)</p><pre>double price = 85.5;
-int *p = &amp;price;</pre></div><div class="sn"><p class="lab">(d)</p><pre>int *p;
-*p = 10;</pre></div><div class="sn"><p class="lab">(e)</p><pre>int x = 10;
+q = &amp;x;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(c)</p>
+                    <pre>double price = 85.5;
+int *p = &amp;price;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(d)</p>
+                    <pre>int *p;
+*p = 10;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(e)</p>
+                    <pre>int x = 10;
 int *p = &amp;x;
-p = 20;</pre></div></div></div><div class="ex write" id="q3"><h3>Q#3. Exchange two values<span class="tag easy">Easy</span></h3><p>Read two integers and exchange their values through two pointers. Do not use the variable names in the exchange.</p><div class="lab">Test data</div><ul><li>3 and 8 → a = 8, b = 3</li><li>-4 and 0 → a = 0, b = -4</li></ul><p class="rem"><b>Hint:</b> Keep <code>*p1</code> in a third variable before you change it.</p></div><div class="ex write" id="q4"><h3>Q#4. Deposit into the chosen account<span class="tag medium">Medium</span></h3><p>A customer has two accounts, with 500 and 800 birr. Read the account number (1 or 2) and the amount to deposit. Use <b>one pointer</b> to select the account and write the deposit only once. For any other account number, print <code>Invalid account</code>.</p><div class="lab">Test data</div><ul><li>Account 2, amount 200 → balances 500 and 1000</li><li>Account 1, amount 50 → balances 550 and 800</li><li>Account 5 → invalid account</li></ul><p class="rem"><b>Hint:</b> Start the pointer with <code>nullptr</code>. If it is still null after the <code>if</code> statements, the number was not valid.</p></div><div class="ex predict" id="q5"><h3>Q#5. Predict the output: Pointer to pointer<span class="tag medium">Medium</span></h3><pre>int x = 5, y = 8;
+p = 20;</pre>
+                </div>
+            </div>
+        </div>
+        <div class="ex write" id="q3">
+            <h3>Q#3. Exchange two values<span class="tag easy">Easy</span></h3>
+            <p>Read two integers and exchange their values through two pointers. Do not use the variable names in the
+                exchange.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>3 and 8 → a = 8, b = 3</li>
+                <li>-4 and 0 → a = 0, b = -4</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> Keep <code>*p1</code> in a third variable before you change it.</p>
+        </div>
+        <div class="ex write" id="q4">
+            <h3>Q#4. Deposit into the chosen account<span class="tag medium">Medium</span></h3>
+            <p>A customer has two accounts, with 500 and 800 birr. Read the account number (1 or 2) and the amount to
+                deposit. Use <b>one pointer</b> to select the account and write the deposit only once. For any other
+                account number, print <code>Invalid account</code>.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>Account 2, amount 200 → balances 500 and 1000</li>
+                <li>Account 1, amount 50 → balances 550 and 800</li>
+                <li>Account 5 → invalid account</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> Start the pointer with <code>nullptr</code>. If it is still null after the
+                <code>if</code> statements, the number was not valid.</p>
+        </div>
+        <div class="ex predict" id="q5">
+            <h3>Q#5. Predict the output: Pointer to pointer<span class="tag medium">Medium</span></h3>
+            <pre>int x = 5, y = 8;
 int *p = &amp;x;
 int **q = &amp;p;
 **q = 6;
 *q = &amp;y;
 *p += 2;
-cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; **q &lt;&lt; endl;</pre><p class="rem">Write down exactly what you think it prints, then check on the <a href="Ch5_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><div class="ex predict" id="q6"><h3>Q#6. Predict the output: Where does the pointer go?<span class="tag medium">Medium</span></h3><p>An <code>int</code> needs 4 bytes, a <code>double</code> 8 and a <code>char</code> 1. Write the address that each expression gives, in this order.</p><pre>int    *p;      // holds 2000
+cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; **q &lt;&lt; endl;</pre>
+            <p class="rem">Write down exactly what you think it prints, then check on the <a
+                    href="Ch5_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p>
+        </div>
+        <div class="ex predict" id="q6">
+            <h3>Q#6. Predict the output: Where does the pointer go?<span class="tag medium">Medium</span></h3>
+            <p>An <code>int</code> needs 4 bytes, a <code>double</code> 8 and a <code>char</code> 1. Write the address
+                that each expression gives, in this order.</p>
+            <pre>int    *p;      // holds 2000
 double *q;      // holds 3000
 char   *c;      // holds 1500
 
 p + 3           // (a)
 q - 2           // (b)
 ++c             // (c)
-p += 5          // (d)</pre><p class="rem"><b>Hint:</b> The step is the size of the data type. Which expressions really move the pointer?</p><p class="rem">Write down the four addresses, then check on the <a href="Ch5_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><div class="ex write" id="q7"><h3>Q#7. One pointer, three types<span class="tag medium">Medium</span></h3><p>Store an <code>int</code>, a <code>double</code> and a <code>char</code> in three variables. Print all three values through <b>one</b> void pointer.</p><div class="lab">Test data</div><ul><li>7, 2.5 and A → 7 2.5 A</li></ul><p class="rem"><b>Hint:</b> Give the pointer a new address before each value, and cast it to the right type before you use <code>*</code>.</p></div><div class="ex debug" id="q8"><h3>Q#8. Find and fix the bugs: Comparing, copying and dereferencing<span class="tag medium">Medium</span></h3><p>All the snippets start with <code>int a = 5, b = 5; int *p = &amp;a, *q = &amp;b;</code>. Say what is wrong and how to fix it.</p><div class="sns two"><div class="sn"><p class="lab">(a)</p><pre>if (p == q)
-    cout &lt;&lt; "The values are equal";</pre></div><div class="sn"><p class="lab">(b)</p><pre>*p = &amp;b;      // make p point to b</pre></div><div class="sn"><p class="lab">(c)</p><pre>int **pp = &amp;a;</pre></div><div class="sn"><p class="lab">(d)</p><pre>p = nullptr;
-cout &lt;&lt; *p;</pre></div><div class="sn"><p class="lab">(e)</p><pre>void *v = &amp;a;
-cout &lt;&lt; *v;</pre></div></div><p class="rem"><b>Hint:</b> Which snippets do not compile, and which compile but do the wrong thing?</p></div><div class="ex predict" id="q9"><h3>Q#9. Predict the output: Three pointers that move<span class="tag hard">Hard</span></h3><pre>int a = 2, b = 4, c = 6;
+p += 5          // (d)</pre>
+            <p class="rem"><b>Hint:</b> The step is the size of the data type. Which expressions really move the
+                pointer?</p>
+            <p class="rem">Write down the four addresses, then check on the <a href="Ch5_Worksheet_Solutions.html"
+                    style="color:var(--ac)">solutions page</a>.</p>
+        </div>
+        <div class="ex write" id="q7">
+            <h3>Q#7. One pointer, three types<span class="tag medium">Medium</span></h3>
+            <p>Store an <code>int</code>, a <code>double</code> and a <code>char</code> in three variables. Print all
+                three values through <b>one</b> void pointer.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>7, 2.5 and A → 7 2.5 A</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> Give the pointer a new address before each value, and cast it to the right type
+                before you use <code>*</code>.</p>
+        </div>
+        <div class="ex debug" id="q8">
+            <h3>Q#8. Find and fix the bugs: Comparing, copying and dereferencing<span class="tag medium">Medium</span>
+            </h3>
+            <p>All the snippets start with <code>int a = 5, b = 5; int *p = &amp;a, *q = &amp;b;</code>. Say what is
+                wrong and how to fix it.</p>
+            <div class="sns two">
+                <div class="sn">
+                    <p class="lab">(a)</p>
+                    <pre>if (p == q)
+    cout &lt;&lt; "The values are equal";</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(b)</p>
+                    <pre>*p = &amp;b;      // make p point to b</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(c)</p>
+                    <pre>int **pp = &amp;a;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(d)</p>
+                    <pre>p = nullptr;
+cout &lt;&lt; *p;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(e)</p>
+                    <pre>void *v = &amp;a;
+cout &lt;&lt; *v;</pre>
+                </div>
+            </div>
+            <p class="rem"><b>Hint:</b> Which snippets do not compile, and which compile but do the wrong thing?</p>
+        </div>
+        <div class="ex predict" id="q9">
+            <h3>Q#9. Predict the output: Three pointers that move<span class="tag hard">Hard</span></h3>
+            <pre>int a = 2, b = 4, c = 6;
 int *p = &amp;a, *q = &amp;b, *r = &amp;c;
 p = q;
 *q = *r + 1;
 r = p;
 *r = *r - 3;
 *p += a;
-cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; " " &lt;&lt; c &lt;&lt; " " &lt;&lt; *q &lt;&lt; endl;</pre><p class="rem"><b>Hint:</b> Draw the boxes and arrows again after every line.</p><p class="rem">Write down exactly what you think it prints, then check on the <a href="Ch5_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><h2 id="B">Part B: Constants, Arrays and Strings</h2><p class="rem">Sections 5.6 to 5.9: <code>const</code>, one- and two-dimensional arrays, C-strings, and arrays of pointers.</p><div class="ex write" id="q10"><h3>Q#10. Print an array backwards<span class="tag easy">Easy</span></h3><p>Read 5 integers into an array. Print them in reverse order with a moving pointer.</p><div class="lab">Test data</div><ul><li>1 2 3 4 5 → 5 4 3 2 1</li></ul><p class="rem"><b>Hint:</b> Start at <code>a + LENGTH - 1</code>. Take care that the pointer does not move to a place before the array.</p></div><div class="ex debug" id="q11"><h3>Q#11. Find and fix the bugs: const and array names<span class="tag medium">Medium</span></h3><p>Each snippet below has one compile error. Say what is wrong and how to fix it.</p><div class="sns two"><div class="sn"><p class="lab">(a)</p><pre>const int MAX = 50;
-int *p = &amp;MAX;</pre></div><div class="sn"><p class="lab">(b)</p><pre>int x = 5;
+cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; " " &lt;&lt; c &lt;&lt; " " &lt;&lt; *q &lt;&lt; endl;</pre>
+            <p class="rem"><b>Hint:</b> Draw the boxes and arrows again after every line.</p>
+            <p class="rem">Write down exactly what you think it prints, then check on the <a
+                    href="Ch5_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p>
+        </div>
+        <h2 id="B">Part B: Pointers: Constants, Arrays and Strings</h2>
+        <p class="rem">Sections 5.6 to 5.9: <code>const</code>, one- and two-dimensional arrays, C-strings, and arrays
+            of pointers.</p>
+        <div class="ex write" id="q10">
+            <h3>Q#10. Print an array backwards<span class="tag easy">Easy</span></h3>
+            <p>Read 5 integers into an array. Print them in reverse order with a moving pointer.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>1 2 3 4 5 → 5 4 3 2 1</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> Start at <code>a + LENGTH - 1</code>. Take care that the pointer does not move
+                to a place before the array.</p>
+        </div>
+        <div class="ex debug" id="q11">
+            <h3>Q#11. Find and fix the bugs: const and array names<span class="tag medium">Medium</span></h3>
+            <p>Each snippet below has one compile error. Say what is wrong and how to fix it.</p>
+            <div class="sns two">
+                <div class="sn">
+                    <p class="lab">(a)</p>
+                    <pre>const int MAX = 50;
+int *p = &amp;MAX;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(b)</p>
+                    <pre>int x = 5;
 const int *p = &amp;x;
-*p = 6;</pre></div><div class="sn"><p class="lab">(c)</p><pre>int x = 5, y = 6;
+*p = 6;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(c)</p>
+                    <pre>int x = 5, y = 6;
 int *const p = &amp;x;
-p = &amp;y;</pre></div><div class="sn"><p class="lab">(d)</p><pre>int x = 5;
+p = &amp;y;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(d)</p>
+                    <pre>int x = 5;
 int *const p;
-p = &amp;x;</pre></div><div class="sn"><p class="lab">(e)</p><pre>int a[3] = {1, 2, 3};
+p = &amp;x;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(e)</p>
+                    <pre>int a[3] = {1, 2, 3};
 a++;
-cout &lt;&lt; *a;</pre></div></div><p class="rem"><b>Hint:</b> <code>const</code> before the star protects the value. <code>const</code> after the star protects the pointer.</p></div><div class="ex write" id="q12"><h3>Q#12. Search with a pointer<span class="tag medium">Medium</span></h3><p>Read 5 integers and a number to find. Print the index of the first element that is equal to it, or <code>Not found</code>. Calculate the index by subtracting two pointers.</p><div class="lab">Test data</div><ul><li>12 5 8 20 3, find 20 → index 3</li><li>12 5 8 20 3, find 9 → not found</li></ul><p class="rem"><b>Hint:</b> Move <code>p</code> while it is inside the array and <code>*p</code> is not the number. Then compare <code>p</code> with the end mark.</p></div><div class="ex predict" id="q13"><h3>Q#13. Predict the output: Moving the pointer or changing the value?<span class="tag medium">Medium</span></h3><pre>int v[4] = {4, 7, 1, 9};
+cout &lt;&lt; *a;</pre>
+                </div>
+            </div>
+            <p class="rem"><b>Hint:</b> <code>const</code> before the star protects the value. <code>const</code> after
+                the star protects the pointer.</p>
+        </div>
+        <div class="ex write" id="q12">
+            <h3>Q#12. Search with a pointer<span class="tag medium">Medium</span></h3>
+            <p>Read 5 integers and a number to find. Print the index of the first element that is equal to it, or
+                <code>Not found</code>. Calculate the index by subtracting two pointers.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>12 5 8 20 3, find 20 → index 3</li>
+                <li>12 5 8 20 3, find 9 → not found</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> Move <code>p</code> while it is inside the array and <code>*p</code> is not the
+                number. Then compare <code>p</code> with the end mark.</p>
+        </div>
+        <div class="ex predict" id="q13">
+            <h3>Q#13. Predict the output: Moving the pointer or changing the value?<span
+                    class="tag medium">Medium</span></h3>
+            <pre>int v[4] = {4, 7, 1, 9};
 int *p = v;
 int x = *p++;
 int y = ++*p;
 int z = *++p;
 cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; z &lt;&lt; " " &lt;&lt; v[1] &lt;&lt; endl;
-cout &lt;&lt; *(p + 1) &lt;&lt; " " &lt;&lt; *p + 1 &lt;&lt; endl;</pre><p class="rem">Write down exactly what you think it prints, then check on the <a href="Ch5_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><div class="ex debug" id="q14"><h3>Q#14. Find and fix the bugs: Loops, arrays and strings<span class="tag medium">Medium</span></h3><p>All the snippets use <code>int a[5] = {2, 4, 6, 8, 10};</code>. Say what is wrong and how to fix it.</p><div class="sns two"><div class="sn"><p class="lab">(a)</p><pre>for (int *p = a; p &lt;= a + 5; p++)
-    cout &lt;&lt; *p &lt;&lt; " ";</pre></div><div class="sn"><p class="lab">(b)</p><pre>int total = 0;
+cout &lt;&lt; *(p + 1) &lt;&lt; " " &lt;&lt; *p + 1 &lt;&lt; endl;</pre>
+            <p class="rem">Write down exactly what you think it prints, then check on the <a
+                    href="Ch5_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p>
+        </div>
+        <div class="ex debug" id="q14">
+            <h3>Q#14. Find and fix the bugs: Loops, arrays and strings<span class="tag medium">Medium</span></h3>
+            <p>All the snippets use <code>int a[5] = {2, 4, 6, 8, 10};</code>. Say what is wrong and how to fix it.</p>
+            <div class="sns two">
+                <div class="sn">
+                    <p class="lab">(a)</p>
+                    <pre>for (int *p = a; p &lt;= a + 5; p++)
+    cout &lt;&lt; *p &lt;&lt; " ";</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(b)</p>
+                    <pre>int total = 0;
 int *p = a;
 while (p &lt; a + 5)
     total += *p;
-    p++;</pre></div><div class="sn"><p class="lab">(c)</p><pre>int *p = &amp;a;</pre></div><div class="sn"><p class="lab">(d)</p><pre>int *p = a;
-int length = sizeof(p) / sizeof(p[0]);</pre></div><div class="sn"><p class="lab">(e)</p><pre>const char *s = "Hello";
-s[0] = 'J';</pre></div></div></div><div class="ex write" id="q15"><h3>Q#15. Length of a text without strlen<span class="tag medium">Medium</span></h3><p>Read a line of text (at most 99 characters) into a C-string. Find its length with a moving pointer. Do not use <code>strlen</code>.</p><div class="lab">Test data</div><ul><li>Hawassa → 7</li><li>Addis Ababa → 11</li></ul><p class="rem"><b>Hint:</b> Move the pointer to the null character. Then subtract the start of the array.</p></div><div class="ex predict" id="q16"><h3>Q#16. Predict the output: Cutting a text<span class="tag medium">Medium</span></h3><pre>char s[] = "keyboard";
+    p++;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(c)</p>
+                    <pre>int *p = &amp;a;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(d)</p>
+                    <pre>int *p = a;
+int length = sizeof(p) / sizeof(p[0]);</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(e)</p>
+                    <pre>const char *s = "Hello";
+s[0] = 'J';</pre>
+                </div>
+            </div>
+        </div>
+        <div class="ex write" id="q15">
+            <h3>Q#15. Length of a text without strlen<span class="tag medium">Medium</span></h3>
+            <p>Read a line of text (at most 99 characters) into a C-string. Find its length with a moving pointer. Do
+                not use <code>strlen</code>.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>Hawassa → 7</li>
+                <li>Addis Ababa → 11</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> Move the pointer to the null character. Then subtract the start of the array.
+            </p>
+        </div>
+        <div class="ex predict" id="q16">
+            <h3>Q#16. Predict the output: Cutting a text<span class="tag medium">Medium</span></h3>
+            <pre>char s[] = "keyboard";
 char *p = s + 3;
 cout &lt;&lt; p &lt;&lt; endl;
 *p = '\0';
 cout &lt;&lt; s &lt;&lt; endl;
-cout &lt;&lt; p + 1 &lt;&lt; endl;</pre><p class="rem">Write down exactly what you think it prints, then check on the <a href="Ch5_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><div class="ex write" id="q17"><h3>Q#17. Row totals of a table<span class="tag medium">Medium</span></h3><p>Read a table with 2 rows and 3 columns. Print the total of each row. Use pointer notation, with no square brackets except in the declaration.</p><div class="lab">Test data</div><ul><li>1 2 3 / 4 5 6 → totals 6 and 15</li></ul><p class="rem"><b>Hint:</b> Element <code>m[i][j]</code> is <code>*(*(m + i) + j)</code>.</p></div><div class="ex write" id="q18"><h3>Q#18. First and last name in the alphabet<span class="tag medium">Medium</span></h3><p>Store the names Tigist, Abebe, Kidist, Bekele and Sara in an array of pointers. Use two pointers to find the name that comes first in alphabetical order and the name that comes last.</p><div class="lab">Test data</div><ul><li>the five names → first Abebe, last Tigist</li></ul><p class="rem"><b>Hint:</b> <code>strcmp(x, y) &lt; 0</code> means that <code>x</code> comes before <code>y</code>. Copy only the addresses.</p></div><div class="ex write" id="q19"><h3>Q#19. Palindrome with two pointers<span class="tag hard">Hard</span></h3><p>Read a word and say whether it is a palindrome (the same from left to right and from right to left). Use one pointer from each end.</p><div class="lab">Test data</div><ul><li>level → palindrome</li><li>pointer → not a palindrome</li><li>noon → palindrome</li></ul><p class="rem"><b>Hint:</b> Compare <code>*left</code> with <code>*right</code> while <code>left &lt; right</code>. Stop at the first difference.</p></div><h2 id="C">Part C: Dynamic Memory</h2><p class="rem">Sections 5.10 to 5.12: <code>new</code> and <code>delete</code>, dynamic arrays, strings and tables, and memory problems. In every program, give the memory back.</p><div class="ex write" id="q20"><h3>Q#20. Area of a circle on the heap<span class="tag easy">Easy</span></h3><p>Reserve one <code>double</code> with <code>new</code> and read the radius into it. Print the area (use 3.14159). Then give the memory back.</p><div class="lab">Test data</div><ul><li>2 → 12.5664</li></ul><p class="rem"><b>Hint:</b> <code>double *radius = new double;</code> and then <code>cin &gt;&gt; *radius;</code>.</p></div><div class="ex predict" id="q21"><h3>Q#21. Predict the output: Two pointers and the heap<span class="tag easy">Easy</span></h3><pre>int *p = new int(6);
+cout &lt;&lt; p + 1 &lt;&lt; endl;</pre>
+            <p class="rem">Write down exactly what you think it prints, then check on the <a
+                    href="Ch5_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p>
+        </div>
+        <div class="ex write" id="q17">
+            <h3>Q#17. Row totals of a table<span class="tag medium">Medium</span></h3>
+            <p>Read a table with 2 rows and 3 columns. Print the total of each row. Use pointer notation, with no square
+                brackets except in the declaration.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>1 2 3 / 4 5 6 → totals 6 and 15</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> Element <code>m[i][j]</code> is <code>*(*(m + i) + j)</code>.</p>
+        </div>
+        <div class="ex write" id="q18">
+            <h3>Q#18. First and last name in the alphabet<span class="tag medium">Medium</span></h3>
+            <p>Store the names Tigist, Abebe, Kidist, Bekele and Sara in an array of pointers. Use two pointers to find
+                the name that comes first in alphabetical order and the name that comes last.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>the five names → first Abebe, last Tigist</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> <code>strcmp(x, y) &lt; 0</code> means that <code>x</code> comes before
+                <code>y</code>. Copy only the addresses.</p>
+        </div>
+        <div class="ex write" id="q19">
+            <h3>Q#19. Palindrome with two pointers<span class="tag hard">Hard</span></h3>
+            <p>Read a word and say whether it is a palindrome (the same from left to right and from right to left). Use
+                one pointer from each end.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>level → palindrome</li>
+                <li>pointer → not a palindrome</li>
+                <li>noon → palindrome</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> Compare <code>*left</code> with <code>*right</code> while
+                <code>left &lt; right</code>. Stop at the first difference.</p>
+        </div>
+        <h2 id="C">Part C: Dynamic Memory Management</h2>
+        <p class="rem">Sections 5.10 to 5.12: <code>new</code> and <code>delete</code>, dynamic arrays, strings and
+            tables, and memory problems. In every program, give the memory back.</p>
+        <div class="ex write" id="q20">
+            <h3>Q#20. Area of a circle on the heap<span class="tag easy">Easy</span></h3>
+            <p>Reserve one <code>double</code> with <code>new</code> and read the radius into it. Print the area (use
+                3.14159). Then give the memory back.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>2 → 12.5664</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> <code>double *radius = new double;</code> and then
+                <code>cin &gt;&gt; *radius;</code>.</p>
+        </div>
+        <div class="ex predict" id="q21">
+            <h3>Q#21. Predict the output: Two pointers and the heap<span class="tag easy">Easy</span></h3>
+            <pre>int *p = new int(6);
 int *q = p;
 *q += 4;
 p = new int(1);
 cout &lt;&lt; *p &lt;&lt; " " &lt;&lt; *q &lt;&lt; endl;
 delete p;
-delete q;</pre><p class="rem">Write down exactly what you think it prints, then check on the <a href="Ch5_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><div class="ex debug" id="q22"><h3>Q#22. Find and fix the bugs: Memory problems<span class="tag medium">Medium</span></h3><p>Each snippet compiles, but uses memory in a wrong way. Name the problem and fix it.</p><div class="sns two"><div class="sn"><p class="lab">(a)</p><pre>int *p = new int[10];
-delete p;</pre></div><div class="sn"><p class="lab">(b)</p><pre>int *p = new int(5);
+delete q;</pre>
+            <p class="rem">Write down exactly what you think it prints, then check on the <a
+                    href="Ch5_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p>
+        </div>
+        <div class="ex debug" id="q22">
+            <h3>Q#22. Find and fix the bugs: Memory problems<span class="tag medium">Medium</span></h3>
+            <p>Each snippet compiles, but uses memory in a wrong way. Name the problem and fix it.</p>
+            <div class="sns two">
+                <div class="sn">
+                    <p class="lab">(a)</p>
+                    <pre>int *p = new int[10];
+delete p;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(b)</p>
+                    <pre>int *p = new int(5);
 p = new int(8);
-delete p;</pre></div><div class="sn"><p class="lab">(c)</p><pre>int *p = new int(5);
+delete p;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(c)</p>
+                    <pre>int *p = new int(5);
 delete p;
-cout &lt;&lt; *p;</pre></div><div class="sn"><p class="lab">(d)</p><pre>int *p = new int(5);
+cout &lt;&lt; *p;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(d)</p>
+                    <pre>int *p = new int(5);
 int *q = p;
 delete p;
-delete q;</pre></div><div class="sn"><p class="lab">(e)</p><pre>int x = 5;
+delete q;</pre>
+                </div>
+                <div class="sn">
+                    <p class="lab">(e)</p>
+                    <pre>int x = 5;
 int *p = &amp;x;
-delete p;</pre></div></div><p class="rem"><b>Hint:</b> Count: every <code>new</code> needs exactly one <code>delete</code>, and every <code>new[]</code> exactly one <code>delete[]</code>.</p></div><div class="ex write" id="q23"><h3>Q#23. Marks above the average<span class="tag medium">Medium</span></h3><p>Read the number of students and their marks. Print the average and how many marks are above it.</p><div class="lab">Test data</div><ul><li>4 students, 60 80 70 90 → average 75, 2 above</li></ul><p class="rem"><b>Hint:</b> You need the marks twice: first for the average, then for the comparison. That is why they must be stored.</p></div><div class="ex write" id="q24"><h3>Q#24. A reversed copy of a text<span class="tag medium">Medium</span></h3><p>Read a line of text. Reserve exactly enough memory for a second C-string, store the text in reverse order in it, and print it.</p><div class="lab">Test data</div><ul><li>Dire Dawa → awaD eriD</li></ul><p class="rem"><b>Hint:</b> Reserve <code>strlen(text) + 1</code> characters, and do not forget to store the null character at the end.</p></div><div class="ex debug" id="q25"><h3>Q#25. Find and fix the bugs: A program with five mistakes<span class="tag hard">Hard</span></h3><p>This program should read <code>n</code> marks and print their average. It has <b>five</b> mistakes. Find them all and write the correct program.</p><div class="sns"><div class="sn"><pre>int n;
+delete p;</pre>
+                </div>
+            </div>
+            <p class="rem"><b>Hint:</b> Count: every <code>new</code> needs exactly one <code>delete</code>, and every
+                <code>new[]</code> exactly one <code>delete[]</code>.</p>
+        </div>
+        <div class="ex write" id="q23">
+            <h3>Q#23. Marks above the average<span class="tag medium">Medium</span></h3>
+            <p>Read the number of students and their marks. Print the average and how many marks are above it.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>4 students, 60 80 70 90 → average 75, 2 above</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> You need the marks twice: first for the average, then for the comparison. That
+                is why they must be stored.</p>
+        </div>
+        <div class="ex write" id="q24">
+            <h3>Q#24. A reversed copy of a text<span class="tag medium">Medium</span></h3>
+            <p>Read a line of text. Reserve exactly enough memory for a second C-string, store the text in reverse order
+                in it, and print it.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>Dire Dawa → awaD eriD</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> Reserve <code>strlen(text) + 1</code> characters, and do not forget to store the
+                null character at the end.</p>
+        </div>
+        <div class="ex debug" id="q25">
+            <h3>Q#25. Find and fix the bugs: A program with five mistakes<span class="tag hard">Hard</span></h3>
+            <p>This program should read <code>n</code> marks and print their average. It has <b>five</b> mistakes. Find
+                them all and write the correct program.</p>
+            <div class="sns">
+                <div class="sn">
+                    <pre>int n;
 double *marks = new double[n];
 cout &lt;&lt; "How many marks? ";
 cin &gt;&gt; n;
@@ -529,7 +925,36 @@ for (int i = 0; i &lt; n; i++)
     total += *marks + i;
 
 cout &lt;&lt; "Average: " &lt;&lt; total / n &lt;&lt; endl;
-delete marks;</pre></div></div><p class="rem"><b>Hint:</b> Follow the memory: when is it reserved, which elements are used, and how is it given back?</p></div><div class="ex write" id="q26"><h3>Q#26. Remove a value from a list<span class="tag hard">Hard</span></h3><p>Read <code>n</code> integers and a value to remove. Make a <b>new</b> dynamic array that holds only the other values, with exactly the right length. Print the new length and the values.</p><div class="lab">Test data</div><ul><li>3 8 3 5 1, remove 3 → length 3, 8 5 1</li><li>1 2 4, remove 9 → length 3, 1 2 4</li></ul><p class="rem"><b>Hint:</b> First count how many values stay. Then reserve the new array and copy them.</p></div><div class="ex write" id="q27"><h3>Q#27. Number triangle on the heap<span class="tag hard">Hard</span></h3><p>Read the number of rows. Build Pascal’s triangle in a dynamic table in which row <code>i</code> has exactly <code>i + 1</code> elements. The first and last number of each row are 1. Every other number is the sum of the two numbers above it.</p><div class="lab">Test data</div><ul><li>5 rows → the last row is 1 4 6 4 1</li></ul><p class="rem"><b>Hint:</b> Use an array of pointers (<code>int **</code>). In the middle, <code>t[i][j] = t[i - 1][j - 1] + t[i - 1][j]</code>.</p></div>
-</main>
+delete marks;</pre>
+                </div>
+            </div>
+            <p class="rem"><b>Hint:</b> Follow the memory: when is it reserved, which elements are used, and how is it
+                given back?</p>
+        </div>
+        <div class="ex write" id="q26">
+            <h3>Q#26. Remove a value from a list<span class="tag hard">Hard</span></h3>
+            <p>Read <code>n</code> integers and a value to remove. Make a <b>new</b> dynamic array that holds only the
+                other values, with exactly the right length. Print the new length and the values.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>3 8 3 5 1, remove 3 → length 3, 8 5 1</li>
+                <li>1 2 4, remove 9 → length 3, 1 2 4</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> First count how many values stay. Then reserve the new array and copy them.</p>
+        </div>
+        <div class="ex write" id="q27">
+            <h3>Q#27. Number triangle on the heap<span class="tag hard">Hard</span></h3>
+            <p>Read the number of rows. Build Pascal’s triangle in a dynamic table in which row <code>i</code> has
+                exactly <code>i + 1</code> elements. The first and last number of each row are 1. Every other number is
+                the sum of the two numbers above it.</p>
+            <div class="lab">Test data</div>
+            <ul>
+                <li>5 rows → the last row is 1 4 6 4 1</li>
+            </ul>
+            <p class="rem"><b>Hint:</b> Use an array of pointers (<code>int **</code>). In the middle,
+                <code>t[i][j] = t[i - 1][j - 1] + t[i - 1][j]</code>.</p>
+        </div>
+    </main>
 </body>
+
 </html>
