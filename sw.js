@@ -5,7 +5,7 @@ const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './Chapter_Five_Lecture_Note.html'
-  './#.html'
+  './Ch5_Revision_Quiz_MCQ.html'
   '../#.html'
   './#.html'
 ];
