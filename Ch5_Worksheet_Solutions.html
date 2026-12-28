@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 5: Worksheet-Based Practice - Solutions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+        :root {
+            --bg: #fafaf7;
+            --fg: #1d2433;
+            --mu: #5b6475;
+            --ac: #1f5f8b;
+            --card: #fff;
+            --bd: #dfe3ea;
+            --code: #eef2f7;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #13171f;
+                --fg: #e8ebf1;
+                --mu: #98a2b3;
+                --ac: #6cb4e4;
+                --card: #1b212c;
+                --bd: #2c3442;
+                --code: #232b38;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme=dark] {
+            --bg: #13171f;
+            --fg: #e8ebf1;
+            --mu: #98a2b3;
+            --ac: #6cb4e4;
+            --card: #1b212c;
+            --bd: #2c3442;
+            --code: #232b38;
+            color-scheme: dark
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font: 17px/1.65 Georgia, 'Times New Roman', serif
+        }
+
+        nav {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            border-bottom: 1px solid var(--bd);
+            padding: 10px 16px;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            white-space: nowrap;
+            z-index: 5;
+            font: 14px system-ui, sans-serif;
+            justify-content: center
+        }
+
+        nav a {
+            color: var(--mu);
+            text-decoration: none;
+            padding: 4px 10px;
+            border-radius: 14px
+        }
+
+        nav a:hover {
+            background: var(--code);
+            color: var(--ac)
+        }
+
+        main {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 30px 20px 60px
+        }
+
+        h1 {
+            font-size: clamp(26px, 5vw, 38px);
+            line-height: 1.2;
+            text-align: center;
+            margin: .2em 0
+        }
+
+        .sub {
+            text-align: center;
+            color: var(--mu);
+            margin-bottom: 24px
+        }
+
+        h2 {
+            margin-top: 2.2em;
+            padding-top: .4em;
+            border-top: 2px solid var(--ac);
+            font-size: 24px;
+            scroll-margin-top: 60px
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 1.2em 0 .2em;
+            color: var(--ac)
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 12px 0
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .grid .card {
+            margin: 0
+        }
+
+        .card h3 {
+            margin-top: 0
+        }
+
+        @media(max-width:560px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        pre {
+            background: var(--code);
+            padding: 12px 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font: 14px/1.5 ui-monospace, Menlo, monospace
+        }
+
+        code {
+            background: var(--code);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font: .9em ui-monospace, Menlo, monospace
+        }
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            font: 14px system-ui;
+            margin: 12px 0;
+            justify-content: center
+        }
+
+        .flow span {
+            border: 2px solid var(--ac);
+            border-radius: 8px;
+            padding: 6px 10px;
+            background: var(--card)
+        }
+
+        .flow i {
+            color: var(--ac);
+            font-style: normal
+        }
+
+        .tip {
+            background: var(--code);
+            border-left: 4px solid var(--ac);
+            border-radius: 6px;
+            padding: 10px 16px;
+            margin: 14px 0;
+            font-size: 16px
+        }
+
+        .tip b:first-child {
+            display: block;
+            font: 700 12px system-ui;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--ac);
+            margin-bottom: 2px
+        }
+
+        .exq {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 14px 0
+        }
+
+        .exq textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 90px;
+            background: var(--code);
+            color: var(--fg);
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            padding: 8px;
+            font: 14px/1.5 ui-monospace, Menlo, monospace;
+            margin: 4px 0 10px
+        }
+
+        .btn {
+            font: 14px system-ui;
+            background: var(--ac);
+            color: var(--bg);
+            border: 0;
+            border-radius: 16px;
+            padding: 6px 16px;
+            cursor: pointer
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: default
+        }
+
+        .msg {
+            font: 14px system-ui;
+            color: var(--mu);
+            margin-left: 8px
+        }
+
+        .sol {
+            margin-top: 12px;
+            border-top: 1px dashed var(--bd);
+            padding-top: 8px
+        }
+
+        .lab {
+            font: 600 13px system-ui;
+            color: var(--mu)
+        }
+
+        nav b {
+            display: none
+        }
+
+        .lab {
+            font: 600 13px system-ui;
+            color: var(--mu);
+            margin: 10px 0 2px
+        }
+
+        .tag {
+            font: 600 12px system-ui;
+            background: var(--code);
+            color: var(--ac);
+            border-radius: 10px;
+            padding: 2px 10px;
+            margin-left: 6px;
+            vertical-align: middle
+        }
+
+        .easy {
+            color: #2e9b57
+        }
+
+        .medium {
+            color: #c98a00
+        }
+
+        .ex {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 14px 0
+        }
+
+        .ex h3 {
+            margin-top: 0
+        }
+
+        .rem {
+            color: var(--mu);
+            font-size: 16px
+        }
+
+        @media(min-width:900px) {
+            body {
+                padding-left: 250px
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 250px;
+                box-sizing: border-box;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 2px;
+                padding: calc(24px + env(safe-area-inset-top, 0px)) 14px 24px;
+                border-bottom: 0;
+                border-right: 1px solid var(--bd);
+                overflow-y: auto;
+                white-space: normal;
+                font-size: 15px
+            }
+
+            nav b {
+                display: block;
+                font: 700 12px system-ui;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+                color: var(--ac);
+                padding: 0 10px 10px
+            }
+
+            nav a {
+                border-radius: 8px;
+                padding: 7px 10px
+            }
+
+            h2 {
+                scroll-margin-top: 20px
+            }
+        }
+
+        .hard {
+            color: #c0392b
+        }
+
+        nav b {
+            display: none
+        }
+
+        .lab {
+            font: 600 13px system-ui;
+            color: var(--mu);
+            margin: 10px 0 2px
+        }
+
+        .tag {
+            font: 600 12px system-ui;
+            background: var(--code);
+            color: var(--ac);
+            border-radius: 10px;
+            padding: 2px 10px;
+            margin-left: 6px;
+            vertical-align: middle
+        }
+
+        .easy {
+            color: #2e9b57
+        }
+
+        .medium {
+            color: #c98a00
+        }
+
+        .hard {
+            color: #c0392b
+        }
+
+        .ex {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 14px 0
+        }
+
+        .ex h3 {
+            margin-top: 0
+        }
+
+        .rem {
+            color: var(--mu)
+        }
+
+        @media(min-width:900px) {
+            body {
+                padding-left: 250px
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 250px;
+                box-sizing: border-box;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 2px;
+                padding: calc(24px + env(safe-area-inset-top, 0px)) 14px 24px;
+                border-bottom: 0;
+                border-right: 1px solid var(--bd);
+                overflow-y: auto;
+                white-space: normal;
+                font-size: 15px
+            }
+
+            nav b {
+                display: block;
+                font: 700 12px system-ui;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+                color: var(--ac);
+                padding: 0 10px 10px
+            }
+
+            nav a {
+                border-radius: 8px;
+                padding: 7px 10px
+            }
+
+            h2 {
+                scroll-margin-top: 20px
+            }
+        }
+    
+.ex h3 .tag{white-space:nowrap}.sn{margin:0 0 6px}.sn pre{margin:2px 0 8px}.ok{border-left:4px solid #2e9b57}.ex p code,.ex li code{overflow-wrap:anywhere}
+.types{display:flex;flex-wrap:wrap;gap:8px;font:14px system-ui;color:var(--mu);margin:0 0 4px}
+@media(max-width:899px){nav{justify-content:flex-start}h2{scroll-margin-top:60px}}
+@media print{nav{display:none}body{padding:0!important}}
+</style>
+</head>
+<body>
+<nav><b>Chapter 5 Worksheet solutions</b><a href="#A">Part A: Pointer Concepts</a><a href="#B">Part B: Constants, Arrays and Strings</a><a href="#C">Part C: Dynamic Memory</a></nav>
+<main>
+<h1 style="font-size:xx-large;margin-bottom:.6em">Fundamentals of Programming I</h1>
+<h2 style="text-align:center;margin:0 0 .8em">Chapter 5 - Pointers and Memory Management<br>Worksheet-Based Practice Exercises: Solutions</h2>
+<div class="tip"><b>About these solutions</b>Try every exercise yourself first. Your program may look different and still be correct: compare the results on the test data. Addresses are different each time a program runs.</div>
+<h2 id="A">Part A: Pointer Concepts</h2><p class="rem">Sections 5.1 to 5.5: addresses, <code>&amp;</code> and <code>*</code>, types of pointers, and pointer expressions.</p><div class="ex write" id="q1"><h3>Q#1. One variable, seen in two ways<span class="tag easy">Easy</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; "Enter an integer: ";
+    cin &gt;&gt; n;
+
+    int *p = &amp;n;
+    cout &lt;&lt; "Variable: value " &lt;&lt; n &lt;&lt; ", address " &lt;&lt; &amp;n &lt;&lt; endl;
+    cout &lt;&lt; "Pointer : value " &lt;&lt; *p &lt;&lt; ", address " &lt;&lt; p &lt;&lt; endl;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>Enter an integer: 25
+Variable: value 25, address 0x7ffdb669a2dc
+Pointer : value 25, address 0x7ffdb669a2dc</pre></div><div class="ex debug" id="q2"><h3>Q#2. Find and fix the bugs: Declaring and assigning pointers<span class="tag easy">Easy</span></h3><p><b>(a)</b> <code>x</code> is a value, not an address.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int x = 10;
+int *p = &amp;x;</pre></div><p><b>(b)</b> The star belongs only to <code>p</code>, so <code>q</code> is a normal <code>int</code>.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int x = 10;
+int *p, *q;
+q = &amp;x;</pre></div><p><b>(c)</b> An <code>int</code> pointer cannot hold the address of a <code>double</code>.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">double price = 85.5;
+double *p = &amp;price;</pre></div><p><b>(d)</b> <code>p</code> is a wild pointer. It compiles, but it writes to an unknown place in memory.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int x;
+int *p = &amp;x;
+*p = 10;</pre></div><p><b>(e)</b> Without <code>*</code>, the statement tries to store the number 20 as an address.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int x = 10;
+int *p = &amp;x;
+*p = 20;</pre></div></div><div class="ex write" id="q3"><h3>Q#3. Exchange two values<span class="tag easy">Easy</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b;
+    cout &lt;&lt; "Enter two integers: ";
+    cin &gt;&gt; a &gt;&gt; b;
+
+    int *p1 = &amp;a, *p2 = &amp;b;
+    int temp = *p1;
+    *p1 = *p2;
+    *p2 = temp;
+
+    cout &lt;&lt; "a = " &lt;&lt; a &lt;&lt; ", b = " &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>Enter two integers: 3 8
+a = 8, b = 3</pre></div><div class="ex write" id="q4"><h3>Q#4. Deposit into the chosen account<span class="tag medium">Medium</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double account1 = 500, account2 = 800, amount;
+    int number;
+    cout &lt;&lt; "Account number and amount: ";
+    cin &gt;&gt; number &gt;&gt; amount;
+
+    double *selected = nullptr;
+    if (number == 1)
+        selected = &amp;account1;
+    else if (number == 2)
+        selected = &amp;account2;
+
+    if (selected == nullptr)
+        cout &lt;&lt; "Invalid account" &lt;&lt; endl;
+    else {
+        *selected = *selected + amount;
+        cout &lt;&lt; "Account 1: " &lt;&lt; account1 &lt;&lt; endl;
+        cout &lt;&lt; "Account 2: " &lt;&lt; account2 &lt;&lt; endl;
+    }
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>Account number and amount: 2 200
+Account 1: 500
+Account 2: 1000</pre></div><div class="ex predict" id="q5"><h3>Q#5. Predict the output: Pointer to pointer<span class="tag medium">Medium</span></h3><pre>int x = 5, y = 8;
+int *p = &amp;x;
+int **q = &amp;p;
+**q = 6;
+*q = &amp;y;
+*p += 2;
+cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; **q &lt;&lt; endl;</pre><div class="lab">Answer</div><pre class="ok">6 10 10</pre><p><code>**q = 6</code> changes <code>x</code>. <code>*q = &amp;y</code> makes <code>p</code> point to <code>y</code>. Then <code>*p += 2</code> changes <code>y</code> to 10, and <code>**q</code> is also <code>y</code>.</p></div><div class="ex predict" id="q6"><h3>Q#6. Predict the output: Where does the pointer go?<span class="tag medium">Medium</span></h3><p>An <code>int</code> needs 4 bytes, a <code>double</code> 8 and a <code>char</code> 1. Write the address that each expression gives, in this order.</p><pre>int    *p;      // holds 2000
+double *q;      // holds 3000
+char   *c;      // holds 1500
+
+p + 3           // (a)
+q - 2           // (b)
+++c             // (c)
+p += 5          // (d)</pre><div class="lab">Answer</div><pre class="ok">(a) 2012   (b) 2984   (c) 1501   (d) 2020</pre><p>(a) 2000 + 3 × 4. (b) 3000 - 2 × 8. (c) 1500 + 1 × 1. (d) 2000 + 5 × 4: in (a) <code>p</code> did not move, so it still held 2000.</p></div><div class="ex write" id="q7"><h3>Q#7. One pointer, three types<span class="tag medium">Medium</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int i;
+    double d;
+    char c;
+    cout &lt;&lt; "Enter an integer, a decimal number and a letter: ";
+    cin &gt;&gt; i &gt;&gt; d &gt;&gt; c;
+
+    void *p = &amp;i;
+    cout &lt;&lt; *static_cast&lt;int*&gt;(p) &lt;&lt; " ";
+    p = &amp;d;
+    cout &lt;&lt; *static_cast&lt;double*&gt;(p) &lt;&lt; " ";
+    p = &amp;c;
+    cout &lt;&lt; *static_cast&lt;char*&gt;(p) &lt;&lt; endl;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>Enter an integer, a decimal number and a letter: 7 2.5 A
+7 2.5 A</pre></div><div class="ex debug" id="q8"><h3>Q#8. Find and fix the bugs: Comparing, copying and dereferencing<span class="tag medium">Medium</span></h3><p><b>(a)</b> <code>p == q</code> compares the addresses, which are different. The message is not printed, although both values are 5.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">if (*p == *q)
+    cout &lt;&lt; "The values are equal";</pre></div><p><b>(b)</b> <code>*p</code> is an <code>int</code>, so it cannot hold an address.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">p = &amp;b;</pre></div><p><b>(c)</b> A pointer to pointer needs the address of a pointer, not of an <code>int</code>.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int **pp = &amp;p;</pre></div><p><b>(d)</b> A null pointer is dereferenced. It compiles, but the program usually crashes.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">p = nullptr;
+if (p != nullptr)
+    cout &lt;&lt; *p;</pre></div><p><b>(e)</b> The compiler does not know the type of the value behind a void pointer.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">void *v = &amp;a;
+cout &lt;&lt; *static_cast&lt;int*&gt;(v);</pre></div></div><div class="ex predict" id="q9"><h3>Q#9. Predict the output: Three pointers that move<span class="tag hard">Hard</span></h3><pre>int a = 2, b = 4, c = 6;
+int *p = &amp;a, *q = &amp;b, *r = &amp;c;
+p = q;
+*q = *r + 1;
+r = p;
+*r = *r - 3;
+*p += a;
+cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; " " &lt;&lt; c &lt;&lt; " " &lt;&lt; *q &lt;&lt; endl;</pre><div class="lab">Answer</div><pre class="ok">2 6 6 6</pre><p>After <code>p = q</code> and <code>r = p</code>, all three pointers point to <code>b</code>. So <code>b</code> becomes 7, then 4, then 6. <code>a</code> and <code>c</code> never change.</p></div><h2 id="B">Part B: Constants, Arrays and Strings</h2><p class="rem">Sections 5.6 to 5.9: <code>const</code>, one- and two-dimensional arrays, C-strings, and arrays of pointers.</p><div class="ex write" id="q10"><h3>Q#10. Print an array backwards<span class="tag easy">Easy</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int LENGTH = 5;
+    int a[LENGTH];
+    cout &lt;&lt; "Enter " &lt;&lt; LENGTH &lt;&lt; " integers: ";
+    for (int *p = a; p &lt; a + LENGTH; p++)
+        cin &gt;&gt; *p;
+
+    int *p = a + LENGTH;            // the end mark
+    while (p &gt; a) {
+        p--;                        // first move back, then print
+        cout &lt;&lt; *p &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>Enter 5 integers: 1 2 3 4 5
+5 4 3 2 1</pre></div><div class="ex debug" id="q11"><h3>Q#11. Find and fix the bugs: const and array names<span class="tag medium">Medium</span></h3><p><b>(a)</b> <code>p</code> could be used to change a constant.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">const int MAX = 50;
+const int *p = &amp;MAX;</pre></div><p><b>(b)</b> <code>p</code> is a pointer to constant, so the value is read only through <code>p</code>.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int x = 5;
+int *p = &amp;x;
+*p = 6;</pre></div><p><b>(c)</b> <code>p</code> is a constant pointer, so its address cannot change.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int x = 5, y = 6;
+int *p = &amp;x;
+p = &amp;y;</pre></div><p><b>(d)</b> A constant pointer must be initialized in its declaration.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int x = 5;
+int *const p = &amp;x;</pre></div><p><b>(e)</b> An array name cannot move. Use a pointer.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int a[3] = {1, 2, 3};
+int *p = a;
+p++;
+cout &lt;&lt; *p;</pre></div></div><div class="ex write" id="q12"><h3>Q#12. Search with a pointer<span class="tag medium">Medium</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int LENGTH = 5;
+    int a[LENGTH], number;
+    cout &lt;&lt; "Enter " &lt;&lt; LENGTH &lt;&lt; " integers: ";
+    for (int *p = a; p &lt; a + LENGTH; p++)
+        cin &gt;&gt; *p;
+    cout &lt;&lt; "Number to find: ";
+    cin &gt;&gt; number;
+
+    int *p = a;
+    while (p &lt; a + LENGTH &amp;&amp; *p != number)
+        p++;
+
+    if (p == a + LENGTH)
+        cout &lt;&lt; "Not found" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Index " &lt;&lt; p - a &lt;&lt; endl;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>Enter 5 integers: 12 5 8 20 3
+Number to find: 20
+Index 3</pre></div><div class="ex predict" id="q13"><h3>Q#13. Predict the output: Moving the pointer or changing the value?<span class="tag medium">Medium</span></h3><pre>int v[4] = {4, 7, 1, 9};
+int *p = v;
+int x = *p++;
+int y = ++*p;
+int z = *++p;
+cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; z &lt;&lt; " " &lt;&lt; v[1] &lt;&lt; endl;
+cout &lt;&lt; *(p + 1) &lt;&lt; " " &lt;&lt; *p + 1 &lt;&lt; endl;</pre><div class="lab">Answer</div><pre class="ok">4 8 1 8
+9 2</pre><p><code>*p++</code> gives 4 and moves to <code>v[1]</code>. <code>++*p</code> changes <code>v[1]</code> from 7 to 8. <code>*++p</code> moves to <code>v[2]</code> and gives 1. At the end <code>p</code> points to <code>v[2]</code>: <code>*(p + 1)</code> is the next element, 9, but <code>*p + 1</code> is the value 1 plus 1.</p></div><div class="ex debug" id="q14"><h3>Q#14. Find and fix the bugs: Loops, arrays and strings<span class="tag medium">Medium</span></h3><p><b>(a)</b> With <code>&lt;=</code>, the end mark <code>a + 5</code> is dereferenced too. That is outside the array.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">for (int *p = a; p &lt; a + 5; p++)
+    cout &lt;&lt; *p &lt;&lt; " ";</pre></div><p><b>(b)</b> Without braces, <code>p++</code> is not in the loop. The pointer never moves, so the loop never ends.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int total = 0;
+int *p = a;
+while (p &lt; a + 5) {
+    total += *p;
+    p++;
+}</pre></div><p><b>(c)</b> <code>&amp;a</code> is the address of the whole array, which has another type.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int *p = a;</pre></div><p><b>(d)</b> <code>sizeof(p)</code> is the size of the pointer, not of the array. The result is not 5.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int length = sizeof(a) / sizeof(a[0]);</pre></div><p><b>(e)</b> A string literal is read only. Use an array to change the text.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">char s[] = "Hello";
+s[0] = 'J';</pre></div></div><div class="ex write" id="q15"><h3>Q#15. Length of a text without strlen<span class="tag medium">Medium</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char text[100];
+    cout &lt;&lt; "Enter a text: ";
+    cin.getline(text, 100);
+
+    char *p = text;
+    while (*p != '\0')
+        p++;
+
+    cout &lt;&lt; "Length: " &lt;&lt; p - text &lt;&lt; endl;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>Enter a text: Hawassa
+Length: 7</pre></div><div class="ex predict" id="q16"><h3>Q#16. Predict the output: Cutting a text<span class="tag medium">Medium</span></h3><pre>char s[] = "keyboard";
+char *p = s + 3;
+cout &lt;&lt; p &lt;&lt; endl;
+*p = '\0';
+cout &lt;&lt; s &lt;&lt; endl;
+cout &lt;&lt; p + 1 &lt;&lt; endl;</pre><div class="lab">Answer</div><pre class="ok">board
+key
+oard</pre><p><code>p</code> points to <code>b</code>. After <code>*p</code> becomes the null character, <code>s</code> ends after <code>key</code>. The letters after it are still in the array, so <code>p + 1</code> prints <code>oard</code>.</p></div><div class="ex write" id="q17"><h3>Q#17. Row totals of a table<span class="tag medium">Medium</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int ROWS = 2, COLUMNS = 3;
+    int m[ROWS][COLUMNS];
+    cout &lt;&lt; "Enter " &lt;&lt; ROWS * COLUMNS &lt;&lt; " integers: ";
+    for (int i = 0; i &lt; ROWS; i++)
+        for (int j = 0; j &lt; COLUMNS; j++)
+            cin &gt;&gt; *(*(m + i) + j);
+
+    for (int i = 0; i &lt; ROWS; i++) {
+        int total = 0;
+        for (int j = 0; j &lt; COLUMNS; j++)
+            total += *(*(m + i) + j);
+        cout &lt;&lt; "Row " &lt;&lt; i &lt;&lt; ": " &lt;&lt; total &lt;&lt; endl;
+    }
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>Enter 6 integers: 1 2 3
+4 5 6
+Row 0: 6
+Row 1: 15</pre></div><div class="ex write" id="q18"><h3>Q#18. First and last name in the alphabet<span class="tag medium">Medium</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int main() {
+    const int LENGTH = 5;
+    const char *names[LENGTH] = {"Tigist", "Abebe", "Kidist", "Bekele", "Sara"};
+    const char *first = names[0], *last = names[0];
+
+    for (int i = 1; i &lt; LENGTH; i++) {
+        if (strcmp(names[i], first) &lt; 0)
+            first = names[i];
+        if (strcmp(names[i], last) &gt; 0)
+            last = names[i];
+    }
+
+    cout &lt;&lt; "First: " &lt;&lt; first &lt;&lt; endl;
+    cout &lt;&lt; "Last : " &lt;&lt; last &lt;&lt; endl;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>First: Abebe
+Last : Tigist</pre></div><div class="ex write" id="q19"><h3>Q#19. Palindrome with two pointers<span class="tag hard">Hard</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int main() {
+    char word[50];
+    cout &lt;&lt; "Enter a word: ";
+    cin.getline(word, 50);
+
+    char *left = word;
+    char *right = word + strlen(word) - 1;
+    while (left &lt; right &amp;&amp; *left == *right) {
+        left++;
+        right--;
+    }
+
+    if (left &gt;= right)
+        cout &lt;&lt; word &lt;&lt; ": palindrome" &lt;&lt; endl;
+    else
+        cout &lt;&lt; word &lt;&lt; ": not a palindrome" &lt;&lt; endl;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>Enter a word: level
+level: palindrome</pre></div><h2 id="C">Part C: Dynamic Memory</h2><p class="rem">Sections 5.10 to 5.12: <code>new</code> and <code>delete</code>, dynamic arrays, strings and tables, and memory problems. In every program, give the memory back.</p><div class="ex write" id="q20"><h3>Q#20. Area of a circle on the heap<span class="tag easy">Easy</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const double PI = 3.14159;
+    double *radius = new double;
+    cout &lt;&lt; "Radius: ";
+    cin &gt;&gt; *radius;
+
+    cout &lt;&lt; "Area: " &lt;&lt; PI * *radius * *radius &lt;&lt; endl;
+
+    delete radius;
+    radius = nullptr;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>Radius: 2
+Area: 12.5664</pre></div><div class="ex predict" id="q21"><h3>Q#21. Predict the output: Two pointers and the heap<span class="tag easy">Easy</span></h3><pre>int *p = new int(6);
+int *q = p;
+*q += 4;
+p = new int(1);
+cout &lt;&lt; *p &lt;&lt; " " &lt;&lt; *q &lt;&lt; endl;
+delete p;
+delete q;</pre><div class="lab">Answer</div><pre class="ok">1 10</pre><p><code>q</code> still holds the address of the first value, which was changed from 6 to 10. <code>p</code> points to a new value, 1. Nothing is lost, because <code>q</code> keeps the first address.</p></div><div class="ex debug" id="q22"><h3>Q#22. Find and fix the bugs: Memory problems<span class="tag medium">Medium</span></h3><p><b>(a)</b> Wrong form of <code>delete</code>: an array needs <code>delete[]</code>.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int *p = new int[10];
+delete[] p;</pre></div><p><b>(b)</b> <b>Memory leak:</b> the address of the first value is lost.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int *p = new int(5);
+delete p;
+p = new int(8);
+delete p;</pre></div><p><b>(c)</b> <b>Dangling pointer:</b> the memory is used after it was given back.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int *p = new int(5);
+cout &lt;&lt; *p;
+delete p;
+p = nullptr;</pre></div><p><b>(d)</b> <b>Double delete:</b> both pointers hold the same address.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int *p = new int(5);
+int *q = p;
+delete p;
+p = nullptr;
+q = nullptr;</pre></div><p><b>(e)</b> <code>x</code> did not come from <code>new</code>, so it must not be deleted.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int x = 5;
+int *p = &amp;x;
+p = nullptr;</pre></div></div><div class="ex write" id="q23"><h3>Q#23. Marks above the average<span class="tag medium">Medium</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n, above = 0;
+    double total = 0;
+    cout &lt;&lt; "How many students? ";
+    cin &gt;&gt; n;
+
+    double *marks = new double[n];
+    cout &lt;&lt; "Enter " &lt;&lt; n &lt;&lt; " marks: ";
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; marks[i];
+        total += marks[i];
+    }
+
+    double average = total / n;
+    for (int i = 0; i &lt; n; i++)
+        if (marks[i] &gt; average)
+            above++;
+
+    cout &lt;&lt; "Average: " &lt;&lt; average &lt;&lt; endl;
+    cout &lt;&lt; "Above average: " &lt;&lt; above &lt;&lt; endl;
+
+    delete[] marks;
+    marks = nullptr;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>How many students? 4
+Enter 4 marks: 60 80 70 90
+Average: 75
+Above average: 2</pre></div><div class="ex write" id="q24"><h3>Q#24. A reversed copy of a text<span class="tag medium">Medium</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int main() {
+    char text[100];
+    cout &lt;&lt; "Enter a text: ";
+    cin.getline(text, 100);
+
+    int length = strlen(text);
+    char *reversed = new char[length + 1];
+    for (int i = 0; i &lt; length; i++)
+        reversed[i] = text[length - 1 - i];
+    reversed[length] = '\0';
+
+    cout &lt;&lt; reversed &lt;&lt; endl;
+
+    delete[] reversed;
+    reversed = nullptr;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>Enter a text: Dire Dawa
+awaD eriD</pre></div><div class="ex debug" id="q25"><h3>Q#25. Find and fix the bugs: A program with five mistakes<span class="tag hard">Hard</span></h3><ol><li>The memory is reserved before <code>n</code> is read, so <code>n</code> holds garbage. Move <code>new</code> after <code>cin &gt;&gt; n;</code>.</li><li><code>i &lt;= n</code> goes one element too far. Use <code>i &lt; n</code>.</li><li><code>total</code> is not initialized. Write <code>double total = 0;</code>.</li><li><code>*marks + i</code> adds <code>i</code> to the first mark. Write <code>*(marks + i)</code> or <code>marks[i]</code>.</li><li>An array needs <code>delete[] marks;</code>.</li></ol><div class="sn"><div class="lab">Corrected</div><pre class="ok">int n;
+cout &lt;&lt; "How many marks? ";
+cin &gt;&gt; n;
+double *marks = new double[n];
+
+for (int i = 0; i &lt; n; i++)
+    cin &gt;&gt; marks[i];
+
+double total = 0;
+for (int i = 0; i &lt; n; i++)
+    total += *(marks + i);
+
+cout &lt;&lt; "Average: " &lt;&lt; total / n &lt;&lt; endl;
+delete[] marks;
+marks = nullptr;</pre></div></div><div class="ex write" id="q26"><h3>Q#26. Remove a value from a list<span class="tag hard">Hard</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n, value, newLength = 0;
+    cout &lt;&lt; "How many integers? ";
+    cin &gt;&gt; n;
+    int *a = new int[n];
+    cout &lt;&lt; "Enter them: ";
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i];
+    cout &lt;&lt; "Value to remove: ";
+    cin &gt;&gt; value;
+
+    for (int i = 0; i &lt; n; i++)         // 1. count the values that stay
+        if (a[i] != value)
+            newLength++;
+
+    int *b = new int[newLength];        // 2. reserve the new array
+    int k = 0;
+    for (int i = 0; i &lt; n; i++)         // 3. copy them
+        if (a[i] != value) {
+            b[k] = a[i];
+            k++;
+        }
+
+    delete[] a;                         // 4. give the old array back
+    a = nullptr;
+
+    cout &lt;&lt; "Length " &lt;&lt; newLength &lt;&lt; ": ";
+    for (int i = 0; i &lt; newLength; i++)
+        cout &lt;&lt; b[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    delete[] b;
+    b = nullptr;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>How many integers? 5
+Enter them: 3 8 3 5 1
+Value to remove: 3
+Length 3: 8 5 1</pre></div><div class="ex write" id="q27"><h3>Q#27. Number triangle on the heap<span class="tag hard">Hard</span></h3><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int rows;
+    cout &lt;&lt; "How many rows? ";
+    cin &gt;&gt; rows;
+
+    int **t = new int*[rows];
+    for (int i = 0; i &lt; rows; i++) {
+        t[i] = new int[i + 1];
+        for (int j = 0; j &lt;= i; j++)
+            if (j == 0 || j == i)
+                t[i][j] = 1;
+            else
+                t[i][j] = t[i - 1][j - 1] + t[i - 1][j];
+    }
+
+    for (int i = 0; i &lt; rows; i++) {
+        for (int j = 0; j &lt;= i; j++)
+            cout &lt;&lt; t[i][j] &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+
+    for (int i = 0; i &lt; rows; i++)      // first every row
+        delete[] t[i];
+    delete[] t;                         // then the array of pointers
+    t = nullptr;
+    return 0;
+}</pre><div class="lab">Sample run</div><pre>How many rows? 5
+1 
+1 1 
+1 2 1 
+1 3 3 1 
+1 4 6 4 1</pre></div>
+</main>
+</body>
+</html>
